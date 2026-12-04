@@ -1,0 +1,45 @@
+# Rust / Cargo
+
+# Build artifacts
+/target/
+
+# Cargo cache and temporary files
+**/*.rs.bk
+*.pdb
+
+# Cargo.lock should be committed for applications
+# (including Advent of Code solutions)
+!Cargo.lock
+
+# Visual Studio Code
+.vscode/
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Advent of Code private puzzle inputs
+**/input/
+
+# ==========================================
+# Temporary files and logs
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# Coverage and profiling
+/coverage/
+/profraw/
+*.profraw
+*.profdata
