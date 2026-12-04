@@ -23,6 +23,8 @@ fn count_occurrences(data_set: Vec<&'static str>) -> HashMap<u32, u32>
 
     for line in data_set
     {
+        let line: &str = line;
+
         let id: u32 = line.parse::<u32>().unwrap();
 
         let count: &mut u32 = id_counts.entry(id).or_insert(0);
@@ -74,6 +76,8 @@ fn calculate_product(top_three: &Vec<(u32, u32)>) -> u64
 
     for entry in top_three
     {
+        let entry: &(u32, u32) = entry;
+
         let id: u32 = entry.0;
 
         result *= id as u64;

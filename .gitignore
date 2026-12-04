@@ -30,7 +30,6 @@ $RECYCLE.BIN/
 # Advent of Code private puzzle inputs
 **/input/
 
-# ==========================================
 # Temporary files and logs
 *.log
 *.tmp
