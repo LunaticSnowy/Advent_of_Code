@@ -1,0 +1,6 @@
+[package]
+name = "AoC_26_D1"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
