@@ -1,0 +1,58 @@
+
+unstable_features = true
+
+# Braces and blocks
+brace_style = "AlwaysNextLine"
+control_brace_style = "AlwaysNextLine"
+empty_item_single_line = false
+force_multiline_blocks = true
+
+# Indentation.
+indent_style = "Block"
+tab_spaces = 4
+hard_tabs = false
+
+# Functions.
+fn_params_layout = "Vertical"
+fn_call_width = 80
+fn_single_line = false
+where_single_line = false
+
+# Structs and enums.
+struct_lit_single_line = false
+struct_lit_width = 0
+struct_variant_width = 0
+enum_discrim_align_threshold = 20
+struct_field_align_threshold = 20
+
+# Arrays and collections.
+array_width = 0
+chain_width = 0
+
+# Imports.
+imports_granularity = "Module"
+group_imports = "StdExternalCrate"
+reorder_imports = true
+reorder_modules = true
+
+# Match expressions.
+match_arm_indent = true
+match_arm_blocks = true
+match_block_trailing_comma = true
+
+# General formatting.
+max_width = 100
+use_small_heuristics = "Off"
+trailing_comma = "Vertical"
+newline_style = "Unix"
+
+# Comments.
+wrap_comments = true
+comment_width = 100
+normalize_comments = true
+format_code_in_doc_comments = true
+
+# Expressions and operators.
+binop_separator = "Front"
+overflow_delimited_expr = true
+remove_nested_parens = false

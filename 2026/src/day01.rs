@@ -25,9 +25,13 @@ fn count_occurrences(data_set: Vec<&'static str>) -> HashMap<u32, u32>
     {
         let line: &str = line;
 
-        let id: u32 = line.parse::<u32>().unwrap();
+        let id: u32 = line
+            .parse::<u32>()
+            .unwrap();
 
-        let count: &mut u32 = id_counts.entry(id).or_insert(0);
+        let count: &mut u32 = id_counts
+            .entry(id)
+            .or_insert(0);
 
         *count += 1;
     }
@@ -37,7 +41,7 @@ fn count_occurrences(data_set: Vec<&'static str>) -> HashMap<u32, u32>
 
 fn get_top_three(
     id_counts: &HashMap<u32, u32>,
-    frequency_order: FrequencyOrder
+    frequency_order: FrequencyOrder,
 ) -> Vec<(u32, u32)>
 {
     let mut sorted_ids: Vec<(u32, u32)> = id_counts
@@ -49,17 +53,17 @@ fn get_top_three(
     {
         FrequencyOrder::MostFrequent =>
         {
-            sorted_ids.sort_unstable_by(
-                |a: &(u32, u32), b: &(u32, u32)| b.1.cmp(&a.1)
-            );
-        }
+            sorted_ids.sort_unstable_by(|a: &(u32, u32), b: &(u32, u32)| {
+                b.1.cmp(&a.1)
+            });
+        },
 
         FrequencyOrder::LeastFrequent =>
         {
-            sorted_ids.sort_unstable_by(
-                |a: &(u32, u32), b: &(u32, u32)| a.1.cmp(&b.1)
-            );
-        }
+            sorted_ids.sort_unstable_by(|a: &(u32, u32), b: &(u32, u32)| {
+                a.1.cmp(&b.1)
+            });
+        },
     }
 
     let top_three: Vec<(u32, u32)> = sorted_ids
@@ -89,7 +93,7 @@ fn calculate_product(top_three: &Vec<(u32, u32)>) -> u64
 fn print_results(
     title: &str,
     results: &Vec<(u32, u32)>,
-    product: u64
+    product: u64,
 )
 {
     println!("\n{}", title);
@@ -111,30 +115,17 @@ pub fn solve()
 {
     let data_set: Vec<&'static str> = parser();
 
-    let id_counts: HashMap<u32, u32> =
-        count_occurrences(data_set);
+    let id_counts: HashMap<u32, u32> = count_occurrences(data_set);
 
-    let most_frequent: Vec<(u32, u32)> =
-        get_top_three(&id_counts, FrequencyOrder::MostFrequent);
+    let most_frequent: Vec<(u32, u32)> = get_top_three(&id_counts, FrequencyOrder::MostFrequent);
 
-    let most_frequent_product: u64 =
-        calculate_product(&most_frequent);
+    let most_frequent_product: u64 = calculate_product(&most_frequent);
 
-    let least_frequent: Vec<(u32, u32)> =
-        get_top_three(&id_counts, FrequencyOrder::LeastFrequent);
+    let least_frequent: Vec<(u32, u32)> = get_top_three(&id_counts, FrequencyOrder::LeastFrequent);
 
-    let least_frequent_product: u64 =
-        calculate_product(&least_frequent);
+    let least_frequent_product: u64 = calculate_product(&least_frequent);
 
-    print_results(
-        "Three Most Frequent IDs",
-        &most_frequent,
-        most_frequent_product
-    );
+    print_results("Three Most Frequent IDs", &most_frequent, most_frequent_product);
 
-    print_results(
-        "Three Least Frequent IDs",
-        &least_frequent,
-        least_frequent_product
-    );
+    print_results("Three Least Frequent IDs", &least_frequent, least_frequent_product);
 }
